@@ -19,10 +19,3 @@ install_symlink {
     installed_location: "firmware/wlanmdsp.otaupdate",
     symlink_target: "/data/vendor/firmware/wlanmdsp.mbn",
 }
-
-install_symlink {
-    name: "firmware_WCNSS_qcom_cfg.ini_symlink",
-    vendor: true,
-    installed_location: "firmware/wlan/qca_cld/peach_v2/WCNSS_qcom_cfg.ini",
-    symlink_target: "/vendor/etc/wifi/peach_v2/WCNSS_qcom_cfg.ini",
-}

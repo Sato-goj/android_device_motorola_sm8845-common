@@ -467,10 +467,10 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/wifi/wpa_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant_overlay.conf
 
 # WiFi firmware symlinks
-# wlan_mac.bin is per-device: the persist layout keeps the stock chip dir name.
+# The ini and wlan_mac.bin links live under the product's own chip directory
+# (wcn7750 on avr, peach_v2 on vantage), so the devices declare them.
 PRODUCT_PACKAGES += \
-    firmware_wlanmdsp.otaupdate_symlink \
-    firmware_WCNSS_qcom_cfg.ini_symlink
+    firmware_wlanmdsp.otaupdate_symlink
 
 # Inherit from vendor blobs
 $(call inherit-product, vendor/motorola/sm8845-common/sm8845-common-vendor.mk)
