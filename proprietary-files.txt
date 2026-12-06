@@ -486,7 +486,6 @@ vendor/etc/vintf/manifest/android.hardware.security.keymint-service.strongbox-th
 vendor/etc/vintf/manifest/android.hardware.security.sharedsecret-service.strongbox-thales.xml
 vendor/etc/vintf/manifest/android.hardware.weaver-service.thales.xml
 vendor/lib64/ese_weaver_thales.so
-vendor/lib64/libjc_keymint-thales.so
 vendor/lib64/libjc_keymint_transport-thales.so
 vendor/lib64/libjc_weaver_transport.so
 vendor/lib64/libkeymasterdeviceutils.so
