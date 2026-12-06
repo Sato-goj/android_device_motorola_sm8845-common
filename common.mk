@@ -467,9 +467,9 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/wifi/wpa_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant_overlay.conf
 
 # WiFi firmware symlinks
+# wlan_mac.bin is per-device: the persist layout keeps the stock chip dir name.
 PRODUCT_PACKAGES += \
     firmware_wlanmdsp.otaupdate_symlink \
-    firmware_wlan_mac.bin_symlink \
     firmware_WCNSS_qcom_cfg.ini_symlink
 
 # Inherit from vendor blobs
