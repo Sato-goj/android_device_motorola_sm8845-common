@@ -87,14 +87,12 @@ TARGET_KERNEL_PLATFORM_TARGET := canoe_perf
 TARGET_KERNEL_SOURCE := kernel/platform/kernel-6.12/vendor/motorola/sm8845
 TARGET_KERNEL_UNSAFE_DDK_HEADERS := true
 TARGET_KERNEL_VERSION := 6.12
-TARGET_KERNEL_CONFIG := \
-    gki_defconfig \
-    vendor/canoe_GKI.config \
-    vendor/ext_config/moto-canoe.config \
-    vendor/ext_config/moto-canoe-gki.config
 
 # Kernel modules
-TARGET_KERNEL_EXT_MODULE_ROOT := kernel/platform/kernel-6.12/vendor/motorola/sm8845-modules
+# The kernel config and the DLKM set come from the Kleaf target itself
+# (kleaf-scripts/targets/canoe.bzl merges configs/ext_config/moto_*_config.bzl
+# with the module BUILD files), so kernel.mk's legacy TARGET_KERNEL_CONFIG,
+# TARGET_KERNEL_EXT_MODULE_ROOT and TARGET_KERNEL_EXT_MODULES are dropped.
 
 BOARD_SYSTEM_KERNEL_MODULES_LOAD := $(strip $(shell cat $(COMMON_PATH)/modules.load.system_dlkm))
 BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(COMMON_PATH)/modules.load))
@@ -106,48 +104,6 @@ BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(COMMO
 BOOT_KERNEL_MODULES := $(strip $(shell cat $(COMMON_PATH)/modules.load.recovery $(COMMON_PATH)/modules.load.vendor_ramdisk))
 SYSTEM_KERNEL_MODULES := $(strip $(shell cat $(COMMON_PATH)/modules.load.system_dlkm))
 
-TARGET_KERNEL_EXT_MODULES := \
-    qcom/opensource/mmrm-driver \
-    qcom/opensource/mm-drivers/hw_fence \
-    qcom/opensource/mm-drivers/msm_ext_display \
-    qcom/opensource/mm-drivers/sync_fence \
-    qcom/opensource/audio-kernel \
-    qcom/opensource/camera-kernel \
-    qcom/opensource/dataipa/drivers/platform/msm \
-    qcom/opensource/datarmnet/core \
-    qcom/opensource/datarmnet-ext/aps \
-    qcom/opensource/datarmnet-ext/offload \
-    qcom/opensource/datarmnet-ext/shs \
-    qcom/opensource/datarmnet-ext/perf \
-    qcom/opensource/datarmnet-ext/perf_tether \
-    qcom/opensource/datarmnet-ext/sch \
-    qcom/opensource/datarmnet-ext/wlan \
-    qcom/opensource/securemsm-kernel \
-    qcom/opensource/display-drivers/msm \
-    qcom/opensource/eva-kernel \
-    qcom/opensource/video-driver \
-    qcom/opensource/graphics-kernel \
-    qcom/opensource/wlan/platform \
-    qcom/opensource/wlan/qcacld-3.0/.peach_v2 \
-    qcom/opensource/bt-kernel \
-    nxp/opensource/driver \
-    motorola/drivers/mmi_annotate \
-    motorola/drivers/mmi_info \
-    motorola/drivers/power/bm_adsp_ulog \
-    motorola/drivers/power/mmi_charger \
-    motorola/drivers/power/qti_glink_charger \
-    motorola/drivers/power/qpnp_adaptive_charge \
-    motorola/drivers/misc/utag \
-    motorola/drivers/mmi_relay \
-    motorola/drivers/power/mmi_lpd_mitigate \
-    motorola/drivers/misc/mmi_sys_temp \
-    motorola/drivers/power/wakeup_sources \
-    motorola/drivers/regulator/wl2868c \
-    motorola/drivers/sensors \
-    motorola/drivers/misc/sx937x_multi \
-    motorola/drivers/input/touchscreen/touchscreen_mmi \
-    motorola/drivers/input/touchscreen/goodix_berlin_mmi \
-    motorola/drivers/input/misc/goodix_fod_mmi
 
 # Metadata
 BOARD_USES_METADATA_PARTITION := true

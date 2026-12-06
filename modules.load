@@ -1,9 +1,11 @@
 adsp_loader_dlkm.ko
 adsp_sleepmon.ko
 altmode-glink.ko
+anc_fps_mmi.ko
 audio_pkt_dlkm.ko
 audio_prm_dlkm.ko
 audpkt_ion_dlkm.ko
+aw882xx_dlkm.ko
 awinic_sar.ko
 bam_dma.ko
 bcl_pmic5.ko
@@ -14,6 +16,7 @@ btfm_slim_codec.ko
 btfmcodec.ko
 btpower.ko
 bwmon.ko
+cam_aw37004.ko
 camcc-chora.ko
 camera.ko
 cdsprm.ko
@@ -65,6 +68,7 @@ gh_tlmm_vm_mem_access.ko
 glink_pkt.ko
 glink_probe.ko
 goodix_brl_thp.ko
+goodix_fod_mmi.ko
 governor_gpubw_mon.ko
 governor_msm_adreno_ro.ko
 governor_msm_adreno_tz.ko
