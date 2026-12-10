@@ -1,0 +1,76 @@
+sm8845-common declares the strongbox keymint, sharedsecret and weaver manifests as
+prebuilt_etc_xml modules, and the Thales keymaster and weaver sources in vendor/st
+install the same three paths. Kati stops as soon as both are in the product:
+
+  error: overriding commands for target .../vendor/etc/vintf/manifest/
+  android.hardware.security.keymint-service.strongbox-thales.xml, previously
+  defined by vendor/st/opensource/keymaster/keymint/4.0/hal
+
+The tree keeps the ST copies (they ship with the running Thales HAL) and drops the
+three prebuilt_etc_xml modules plus their PRODUCT_PACKAGES entries from
+sm8845-common, so exactly one module installs each path. The blob files stay in
+place: deleting them would change the tree's file list and cost the next soong
+build a full glob re-walk.
+
+vendor/motorola/sm8845-common is a generated blob repo, so this edit goes away on
+the next extract-files run - the three blobs are still listed in
+device/motorola/sm8845-common/proprietary-files.txt. Re-apply from the tree root
+after that, patch 0001 first, because the -st module names come from it:
+
+  patch -p1 < device/motorola/sm8845-common/tree-patches/0001-vendor-st-rename-ese-manifest-modules.patch
+  patch -p1 < device/motorola/sm8845-common/tree-patches/0002-vendor-motorola-drop-duplicate-st-manifests.patch
+
+--- a/vendor/motorola/sm8845-common/Android.bp
++++ b/vendor/motorola/sm8845-common/Android.bp
+@@ -21227,14 +21227,6 @@
+     soc_specific: true,
+ }
+ 
+-prebuilt_etc_xml {
+-    name: "android.hardware.security.keymint-service.strongbox-thales.xml",
+-    owner: "motorola",
+-    src: "proprietary/vendor/etc/vintf/manifest/android.hardware.security.keymint-service.strongbox-thales.xml",
+-    filename_from_src: true,
+-    sub_dir: "vintf/manifest",
+-    soc_specific: true,
+-}
+ 
+ prebuilt_etc_xml {
+     name: "android.hardware.security.onekeymint-service-qti.xml",
+@@ -21245,23 +21237,7 @@
+     soc_specific: true,
+ }
+ 
+-prebuilt_etc_xml {
+-    name: "android.hardware.security.sharedsecret-service.strongbox-thales.xml",
+-    owner: "motorola",
+-    src: "proprietary/vendor/etc/vintf/manifest/android.hardware.security.sharedsecret-service.strongbox-thales.xml",
+-    filename_from_src: true,
+-    sub_dir: "vintf/manifest",
+-    soc_specific: true,
+-}
+ 
+-prebuilt_etc_xml {
+-    name: "android.hardware.weaver-service.thales.xml",
+-    owner: "motorola",
+-    src: "proprietary/vendor/etc/vintf/manifest/android.hardware.weaver-service.thales.xml",
+-    filename_from_src: true,
+-    sub_dir: "vintf/manifest",
+-    soc_specific: true,
+-}
+ 
+ prebuilt_etc_xml {
+     name: "bluetooth_hci.xml",
+--- a/vendor/motorola/sm8845-common/sm8845-common-vendor.mk
++++ b/vendor/motorola/sm8845-common/sm8845-common-vendor.mk
+@@ -970,10 +970,7 @@
+     android.hardware.radio.sim.xml \
+     android.hardware.radio.voice.xml \
+     android.hardware.secure_element.xml \
+-    android.hardware.security.keymint-service.strongbox-thales.xml \
+     android.hardware.security.onekeymint-service-qti.xml \
+-    android.hardware.security.sharedsecret-service.strongbox-thales.xml \
+-    android.hardware.weaver-service.thales.xml \
+     bluetooth_hci.xml \
+     bluetooth_sar.xml \
+     bttpi-saidl.xml \
