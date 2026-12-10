@@ -83,10 +83,14 @@ BOARD_KERNEL_PAGESIZE := 4096
 BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
 BOARD_RAMDISK_USE_LZ4 := true
 BOARD_USES_GENERIC_KERNEL_IMAGE := true
-TARGET_KERNEL_PLATFORM_TARGET := canoe_perf
-TARGET_KERNEL_SOURCE := kernel/platform/kernel-6.12/vendor/motorola/sm8845
-TARGET_KERNEL_UNSAFE_DDK_HEADERS := true
 TARGET_KERNEL_VERSION := 6.12
+TARGET_KERNEL_PLATFORM_TARGET := canoe_perf
+# kernel.mk builds //$(TARGET_KERNEL_SOURCE):$(TARGET_KERNEL_PLATFORM_TARGET)_dist
+# from inside kernel/platform/kernel-$(TARGET_KERNEL_VERSION), so this is a Bazel
+# package name, not a path from the tree root.
+TARGET_KERNEL_SOURCE := vendor/motorola/sm8845
+TARGET_KERNEL_UNSAFE_DDK_HEADERS := true
+TARGET_KERNEL_PLATFORM_PATH := kernel/platform/kernel-$(TARGET_KERNEL_VERSION)
 
 # Kernel modules
 # The kernel config and the DLKM set come from the Kleaf target itself
@@ -96,8 +100,8 @@ TARGET_KERNEL_VERSION := 6.12
 
 BOARD_SYSTEM_KERNEL_MODULES_LOAD := $(strip $(shell cat $(COMMON_PATH)/modules.load.system_dlkm))
 BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(COMMON_PATH)/modules.load))
-BOARD_SYSTEM_KERNEL_MODULES_BLOCKLIST_FILE := $(TARGET_KERNEL_SOURCE)/modules-lists/modules.systemdlkm_blocklist.msm.canoe
-BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE := $(TARGET_KERNEL_SOURCE)/modules-lists/modules.vendor_blocklist.msm.canoe
+BOARD_SYSTEM_KERNEL_MODULES_BLOCKLIST_FILE := $(TARGET_KERNEL_PLATFORM_PATH)/$(TARGET_KERNEL_SOURCE)/modules-lists/modules.systemdlkm_blocklist.msm.canoe
+BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE := $(TARGET_KERNEL_PLATFORM_PATH)/$(TARGET_KERNEL_SOURCE)/modules-lists/modules.vendor_blocklist.msm.canoe
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(COMMON_PATH)/modules.load.vendor_boot))
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_BLOCKLIST_FILE := $(BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE)
 BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(COMMON_PATH)/modules.load.recovery))
