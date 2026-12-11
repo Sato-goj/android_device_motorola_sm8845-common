@@ -1,0 +1,245 @@
+The vantage and avr blob repos ship prebuilt copies of the three V4 biometrics and
+keymaster NDK libs under a _vendor module name, with the AOSP soname as stem. The
+face HAL built from hardware/motorola/aidl/face links the AOSP modules, and the
+face-isv blob's shared_libs pulled the _vendor prebuilts into the product as well,
+so both modules install lib64/android.hardware.*-V4-ndk.so and kati stops:
+
+  error: overriding commands for target .../vendor/lib64/
+  android.hardware.biometrics.common-V4-ndk.so, previously defined by
+  hardware/interfaces/biometrics/common/aidl
+
+Keep the AOSP source-built modules as the only owner of those three paths: they
+export the symbols the face-isv blob needs and their soname is the DT_NEEDED name
+the blob was linked against. Drop the three cc_prebuilt_library_shared modules
+and point the face-isv shared_libs at the AOSP module names. The blob .so files
+stay on disk, so the tree's file list does not change.
+
+vendor/motorola/vantage and vendor/motorola/avr are generated blob repos, so this
+edit goes away on the next extract-files run. Re-apply from the tree root:
+
+  patch -p1 < device/motorola/sm8845-common/tree-patches/0003-vendor-motorola-drop-duplicate-ndk-prebuilt-libs.patch
+
+--- a/vendor/motorola/vantage/Android.bp
++++ b/vendor/motorola/vantage/Android.bp
+@@ -44,95 +44,6 @@ cc_prebuilt_library_shared {
+     prefer: true,
+ }
+ 
+-cc_prebuilt_library_shared {
+-    name: "android.hardware.biometrics.common-V4-ndk_vendor",
+-    stem: "android.hardware.biometrics.common-V4-ndk",
+-    owner: "motorola",
+-    strip: {
+-        none: true,
+-    },
+-    target: {
+-        android_arm64: {
+-            srcs: [
+-                "proprietary/vendor/lib64/android.hardware.biometrics.common-V4-ndk.so",
+-            ],
+-            shared_libs: [
+-                "libbinder_ndk",
+-                "libc++",
+-                "libc",
+-                "libm",
+-                "libdl",
+-            ],
+-        },
+-    },
+-    compile_multilib: "64",
+-    prefer: true,
+-    soc_specific: true,
+-}
+-
+-cc_prebuilt_library_shared {
+-    name: "android.hardware.biometrics.face-V4-ndk_vendor",
+-    stem: "android.hardware.biometrics.face-V4-ndk",
+-    owner: "motorola",
+-    strip: {
+-        none: true,
+-    },
+-    target: {
+-        android_arm64: {
+-            srcs: [
+-                "proprietary/vendor/lib64/android.hardware.biometrics.face-V4-ndk.so",
+-            ],
+-            shared_libs: [
+-                "libbinder_ndk",
+-                "libnativewindow",
+-                // The _vendor prebuilts, not the AOSP modules: both install
+-                // lib64/android.hardware.*-V4-ndk.so, and linking the AOSP
+-                // names made soong put a second file at that path in the
+-                // vendor image ("packaging conflict at
+-                // lib64/android.hardware.keymaster-V4-ndk.so"). The stem of
+-                // each _vendor prebuilt is the AOSP soname, so the blob's
+-                // DT_NEEDED and the runtime sonames are unchanged.
+-                "android.hardware.biometrics.common-V4-ndk_vendor",
+-                "android.hardware.common-V2-ndk",
+-                "android.hardware.keymaster-V4-ndk_vendor",
+-                "libc++",
+-                "libc",
+-                "libm",
+-                "libdl",
+-            ],
+-        },
+-    },
+-    compile_multilib: "64",
+-    prefer: true,
+-    soc_specific: true,
+-}
+-
+-cc_prebuilt_library_shared {
+-    name: "android.hardware.keymaster-V4-ndk_vendor",
+-    stem: "android.hardware.keymaster-V4-ndk",
+-    owner: "motorola",
+-    strip: {
+-        none: true,
+-    },
+-    target: {
+-        android_arm64: {
+-            srcs: [
+-                "proprietary/vendor/lib64/android.hardware.keymaster-V4-ndk.so",
+-            ],
+-            shared_libs: [
+-                "libbinder_ndk",
+-                "libc++",
+-                "libc",
+-                "libm",
+-                "libdl",
+-            ],
+-        },
+-    },
+-    compile_multilib: "64",
+-    prefer: true,
+-    soc_specific: true,
+-}
+-
+ cc_prebuilt_library_shared {
+     name: "com.qti.sensor.imx816",
+     owner: "motorola",
+@@ -10250,9 +10161,12 @@ cc_prebuilt_binary {
+                 "libmediandk",
+                 "libnativewindow",
+                 "libcrypto",
+-                "android.hardware.biometrics.face-V4-ndk_vendor",
+-                "android.hardware.biometrics.common-V4-ndk_vendor",
+-                "android.hardware.keymaster-V4-ndk_vendor",
++                // The AOSP V4 NDK modules install the same sonames this blob
++                // was linked against, and the source HAL links them too, so
++                // they own those paths in the vendor image.
++                "android.hardware.biometrics.face-V4-ndk",
++                "android.hardware.biometrics.common-V4-ndk",
++                "android.hardware.keymaster-V4-ndk",
+                 "libjsoncpp",
+                 "libc++",
+                 "libc",
+--- a/vendor/motorola/avr/Android.bp
++++ b/vendor/motorola/avr/Android.bp
+@@ -46,91 +46,6 @@
+ }
+ 
+ cc_prebuilt_library_shared {
+-    name: "android.hardware.biometrics.common-V4-ndk_vendor",
+-    stem: "android.hardware.biometrics.common-V4-ndk",
+-    owner: "motorola",
+-    strip: {
+-        none: true,
+-    },
+-    target: {
+-        android_arm64: {
+-            srcs: [
+-                "proprietary/vendor/lib64/android.hardware.biometrics.common-V4-ndk.so",
+-            ],
+-            shared_libs: [
+-                "libbinder_ndk",
+-                "libc++",
+-                "libc",
+-                "libm",
+-                "libdl",
+-            ],
+-        },
+-    },
+-    compile_multilib: "64",
+-    prefer: true,
+-    soc_specific: true,
+-}
+-
+-cc_prebuilt_library_shared {
+-    name: "android.hardware.biometrics.face-V4-ndk_vendor",
+-    stem: "android.hardware.biometrics.face-V4-ndk",
+-    owner: "motorola",
+-    strip: {
+-        none: true,
+-    },
+-    target: {
+-        android_arm64: {
+-            srcs: [
+-                "proprietary/vendor/lib64/android.hardware.biometrics.face-V4-ndk.so",
+-            ],
+-            shared_libs: [
+-                "libbinder_ndk",
+-                "libnativewindow",
+-                // The _vendor prebuilts, not the AOSP modules: both install
+-                // lib64/android.hardware.*-V4-ndk.so, and their stem keeps the
+-                // AOSP soname, so the blob's DT_NEEDED is unchanged.
+-                "android.hardware.biometrics.common-V4-ndk_vendor",
+-                "android.hardware.common-V2-ndk",
+-                "android.hardware.keymaster-V4-ndk_vendor",
+-                "libc++",
+-                "libc",
+-                "libm",
+-                "libdl",
+-            ],
+-        },
+-    },
+-    compile_multilib: "64",
+-    prefer: true,
+-    soc_specific: true,
+-}
+-
+-cc_prebuilt_library_shared {
+-    name: "android.hardware.keymaster-V4-ndk_vendor",
+-    stem: "android.hardware.keymaster-V4-ndk",
+-    owner: "motorola",
+-    strip: {
+-        none: true,
+-    },
+-    target: {
+-        android_arm64: {
+-            srcs: [
+-                "proprietary/vendor/lib64/android.hardware.keymaster-V4-ndk.so",
+-            ],
+-            shared_libs: [
+-                "libbinder_ndk",
+-                "libc++",
+-                "libc",
+-                "libm",
+-                "libdl",
+-            ],
+-        },
+-    },
+-    compile_multilib: "64",
+-    prefer: true,
+-    soc_specific: true,
+-}
+-
+-cc_prebuilt_library_shared {
+     name: "com.qti.sensor.mot_gc32e1",
+     owner: "motorola",
+     strip: {
+@@ -9888,9 +9803,12 @@
+                 "libmediandk",
+                 "libnativewindow",
+                 "libcrypto",
+-                "android.hardware.biometrics.face-V4-ndk_vendor",
+-                "android.hardware.biometrics.common-V4-ndk_vendor",
+-                "android.hardware.keymaster-V4-ndk_vendor",
++                // The AOSP V4 NDK modules install the same sonames this blob
++                // was linked against, and the source HAL links them too, so
++                // they own those paths in the vendor image.
++                "android.hardware.biometrics.face-V4-ndk",
++                "android.hardware.biometrics.common-V4-ndk",
++                "android.hardware.keymaster-V4-ndk",
+                 "libjsoncpp",
+                 "libc++",
+                 "libc",
