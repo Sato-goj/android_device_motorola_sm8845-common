@@ -1,0 +1,125 @@
+A re-extract of the blob repos leaves them in a different state than the one patch
+0003 was written against, so 0003 does not apply there:
+
+  - vendor/motorola/vantage after a re-extract has no -V4-ndk_vendor modules and
+    does not link them from the face-isv blob, so kati sees one install rule per
+    path and vantage needs no fix at all.
+  - vendor/motorola/avr after a re-extract still declares the three
+    -V4-ndk_vendor modules and still lists them in avr-vendor.mk PRODUCT_PACKAGES,
+    so both they and the AOSP modules install lib64/android.hardware.*-V4-ndk.so.
+
+This patch is the re-extract form of the same fix: drop the three modules and
+their PRODUCT_PACKAGES entries from avr, so the AOSP source-built modules own
+those paths. The blob .so files stay on disk. Check first:
+
+  grep -rn _V4-ndk_vendor vendor/motorola || echo "nothing to do"
+
+Re-apply from the tree root after a re-extract, patch 0001 and 0002 first:
+
+  patch -p1 < device/motorola/sm8845-common/tree-patches/0001-vendor-st-rename-ese-manifest-modules.patch
+  patch -p1 < device/motorola/sm8845-common/tree-patches/0002-vendor-motorola-drop-duplicate-st-manifests.patch
+  patch -p1 < device/motorola/sm8845-common/tree-patches/0004-vendor-motorola-avr-drop-duplicate-ndk-prebuilt-libs.patch
+
+--- a/vendor/motorola/avr/Android.bp	2026-12-11 18:22:23.779188643 -0600
++++ b/vendor/motorola/avr/Android.bp	2026-12-11 18:22:23.869486648 -0600
+@@ -46,88 +46,6 @@
+ }
+ 
+ cc_prebuilt_library_shared {
+-    name: "android.hardware.biometrics.common-V4-ndk_vendor",
+-    stem: "android.hardware.biometrics.common-V4-ndk",
+-    owner: "motorola",
+-    strip: {
+-        none: true,
+-    },
+-    target: {
+-        android_arm64: {
+-            srcs: [
+-                "proprietary/vendor/lib64/android.hardware.biometrics.common-V4-ndk.so",
+-            ],
+-            shared_libs: [
+-                "libbinder_ndk",
+-                "libc++",
+-                "libc",
+-                "libm",
+-                "libdl",
+-            ],
+-        },
+-    },
+-    compile_multilib: "64",
+-    prefer: true,
+-    soc_specific: true,
+-}
+-
+-cc_prebuilt_library_shared {
+-    name: "android.hardware.biometrics.face-V4-ndk_vendor",
+-    stem: "android.hardware.biometrics.face-V4-ndk",
+-    owner: "motorola",
+-    strip: {
+-        none: true,
+-    },
+-    target: {
+-        android_arm64: {
+-            srcs: [
+-                "proprietary/vendor/lib64/android.hardware.biometrics.face-V4-ndk.so",
+-            ],
+-            shared_libs: [
+-                "libbinder_ndk",
+-                "libnativewindow",
+-                "android.hardware.biometrics.common-V4-ndk",
+-                "android.hardware.common-V2-ndk",
+-                "android.hardware.keymaster-V4-ndk",
+-                "libc++",
+-                "libc",
+-                "libm",
+-                "libdl",
+-            ],
+-        },
+-    },
+-    compile_multilib: "64",
+-    prefer: true,
+-    soc_specific: true,
+-}
+-
+-cc_prebuilt_library_shared {
+-    name: "android.hardware.keymaster-V4-ndk_vendor",
+-    stem: "android.hardware.keymaster-V4-ndk",
+-    owner: "motorola",
+-    strip: {
+-        none: true,
+-    },
+-    target: {
+-        android_arm64: {
+-            srcs: [
+-                "proprietary/vendor/lib64/android.hardware.keymaster-V4-ndk.so",
+-            ],
+-            shared_libs: [
+-                "libbinder_ndk",
+-                "libc++",
+-                "libc",
+-                "libm",
+-                "libdl",
+-            ],
+-        },
+-    },
+-    compile_multilib: "64",
+-    prefer: true,
+-    soc_specific: true,
+-}
+-
+-cc_prebuilt_library_shared {
+     name: "android.hardware.nfc-V2-ndk",
+     owner: "motorola",
+     strip: {
+--- a/vendor/motorola/avr/avr-vendor.mk	2026-12-11 18:22:23.789985144 -0600
++++ b/vendor/motorola/avr/avr-vendor.mk	2026-12-11 18:22:23.874394149 -0600
+@@ -3488,9 +3488,6 @@
+ 
+ PRODUCT_PACKAGES += \
+     libnfc_vendor_extn-nxp \
+-    android.hardware.biometrics.common-V4-ndk_vendor \
+-    android.hardware.biometrics.face-V4-ndk_vendor \
+-    android.hardware.keymaster-V4-ndk_vendor \
+     android.hardware.nfc-V2-ndk \
+     com.qti.sensor.mot_gc32e1 \
+     com.qti.sensor.mot_imx917 \

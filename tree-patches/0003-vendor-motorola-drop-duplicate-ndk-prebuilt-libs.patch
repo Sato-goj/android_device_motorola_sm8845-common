@@ -19,6 +19,11 @@ edit goes away on the next extract-files run. Re-apply from the tree root:
 
   patch -p1 < device/motorola/sm8845-common/tree-patches/0003-vendor-motorola-drop-duplicate-ndk-prebuilt-libs.patch
 
+This patch fits the tree that still has the commits which introduced the _vendor
+modules and their shared_libs entries; it does not apply to a fresh extract.
+After a re-extract, use 0004 instead: a fresh vantage copy has no such modules,
+and the avr copy needs its PRODUCT_PACKAGES entries dropped too.
+
 --- a/vendor/motorola/vantage/Android.bp
 +++ b/vendor/motorola/vantage/Android.bp
 @@ -44,95 +44,6 @@ cc_prebuilt_library_shared {
