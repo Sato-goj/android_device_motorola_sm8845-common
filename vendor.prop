@@ -259,6 +259,11 @@ persist.vendor.radio.suppress_ussd_rel=1
 ro.telephony.default_network=33,33
 ro.vendor.use_data_netmgrd=false
 
+# Sensors
+# The source-built sensors HAL owns vendor/etc/init/android.hardware.sensors-service-multihal.rc
+# now, so the stock init script that set this at boot is gone.
+vendor.sensors.dynamic_sensor_op_timeout_ms=1600
+
 # SOC
 ro.hardware.soc.manufacturer=qcom
 ro.soc.manufacturer=QTI

@@ -1,0 +1,42 @@
+Two init scripts that sm8845-common copies to vendor/etc/init are installed twice in
+both products, so kati stops as soon as the copy rule meets the module that owns
+the same path:
+
+  - android.hardware.security.keymint-service.strongbox-thales.rc: the copy at
+    sm8845-common-vendor.mk mets the init_rc of the Thales keymint HAL in
+    vendor/st/opensource/keymaster/keymint/4.0/hal.
+  - android.hardware.sensors-service-multihal.rc: the copy meets the init_rc of
+    the source sensors HAL in hardware/interfaces/sensors/aidl/multihal, which
+    device/motorola/sm8845-common/common.mk puts in the product.
+
+The source HALs keep the paths; the two copies go. The sensors copy also carried
+`setprop vendor.sensors.dynamic_sensor_op_timeout_ms 1600`, which now lives in
+device/motorola/sm8845-common/vendor.prop (that file is hand-written, so it needs
+no patch). The blob .rc files stay on disk.
+
+vendor/motorola/sm8845-common is a generated blob repo, so this edit goes away on
+the next extract-files run. Re-apply from the tree root after that, patch 0001 and
+0002 first:
+
+  patch -p1 < device/motorola/sm8845-common/tree-patches/0001-vendor-st-rename-ese-manifest-modules.patch
+  patch -p1 < device/motorola/sm8845-common/tree-patches/0002-vendor-motorola-drop-duplicate-st-manifests.patch
+  patch -p1 < device/motorola/sm8845-common/tree-patches/0005-vendor-motorola-drop-duplicate-init-rc-copies.patch
+
+Check first: the paths must appear in the generated makefile, which they do only
+while proprietary-files.txt still lists the two .rc blobs.
+
+On a fresh extract, take patch 0004 as well when avr is in the product: the chain
+there is 0001, 0002, 0004, 0005, and patch 0003 does not apply.
+
+--- a/vendor/motorola/sm8845-common/sm8845-common-vendor.mk	2026-12-11 18:29:14.733907099 -0600
++++ b/vendor/motorola/sm8845-common/sm8845-common-vendor.mk	2026-12-11 18:29:14.751606500 -0600
+@@ -81,9 +81,7 @@
+     vendor/motorola/sm8845-common/proprietary/vendor/etc/init/android.hardware.gatekeeper-service-qti.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.gatekeeper-service-qti.rc \
+     vendor/motorola/sm8845-common/proprietary/vendor/etc/init/android.hardware.gnss-aidl-service-qti.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.gnss-aidl-service-qti.rc \
+     vendor/motorola/sm8845-common/proprietary/vendor/etc/init/android.hardware.secure_element-service.qti.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.secure_element-service.qti.rc \
+-    vendor/motorola/sm8845-common/proprietary/vendor/etc/init/android.hardware.security.keymint-service.strongbox-thales.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.security.keymint-service.strongbox-thales.rc \
+     vendor/motorola/sm8845-common/proprietary/vendor/etc/init/android.hardware.security.onekeymint-service-qti.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.security.onekeymint-service-qti.rc \
+-    vendor/motorola/sm8845-common/proprietary/vendor/etc/init/android.hardware.sensors-service-multihal.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.sensors-service-multihal.rc \
+     vendor/motorola/sm8845-common/proprietary/vendor/etc/init/cnd.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/cnd.rc \
+     vendor/motorola/sm8845-common/proprietary/vendor/etc/init/com.qualcomm.qti.wifidisplayhal@1.0-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/com.qualcomm.qti.wifidisplayhal@1.0-service.rc \
+     vendor/motorola/sm8845-common/proprietary/vendor/etc/init/dataadpl.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/dataadpl.rc \
