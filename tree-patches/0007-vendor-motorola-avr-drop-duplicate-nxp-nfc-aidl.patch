@@ -1,0 +1,66 @@
+hardware/nxp/nfc/intf/nxpnfc/aidl declares aidl_interface vendor.nxp.nxpnfc_aidl,
+and soong turns that into the vendor.nxp.nxpnfc_aidl-V1-ndk NDK library. The NXP NFC
+service built from hardware/nxp/nfc/snxxx links exactly that module name. The avr
+blob repo also declared a cc_prebuilt_library_shared module with the same name and
+listed it in PRODUCT_PACKAGES, so the product carried the name twice and soong
+stopped analysis on it. Drop the prebuilt module and its PRODUCT_PACKAGES entry; the
+source-built library owns vendor/lib64/vendor.nxp.nxpnfc_aidl-V1-ndk.so, and the
+face-isv blob's shared_libs entry for that name now resolves to it. The blob .so
+stays on disk, so the tree's file list does not change.
+
+vantage needs no such patch: its blob repo never carried this module. Only apply
+this one when avr is in the product.
+
+vendor/motorola/avr is a generated blob repo, so this edit goes away on the next
+extract-files run. Re-apply from the tree root after that, patch 0001, 0002 and 0004
+first:
+
+  patch -p1 < device/motorola/sm8845-common/tree-patches/0001-vendor-st-rename-ese-manifest-modules.patch
+  patch -p1 < device/motorola/sm8845-common/tree-patches/0002-vendor-motorola-drop-duplicate-st-manifests.patch
+  patch -p1 < device/motorola/sm8845-common/tree-patches/0004-vendor-motorola-avr-drop-duplicate-ndk-prebuilt-libs.patch
+  patch -p1 < device/motorola/sm8845-common/tree-patches/0007-vendor-motorola-avr-drop-duplicate-nxp-nfc-aidl.patch
+
+--- a/vendor/motorola/avr/Android.bp
++++ b/vendor/motorola/avr/Android.bp
+@@ -9442,31 +9442,6 @@ cc_prebuilt_library_shared {
+     soc_specific: true,
+ }
+ 
+-cc_prebuilt_library_shared {
+-    name: "vendor.nxp.nxpnfc_aidl-V1-ndk",
+-    owner: "motorola",
+-    strip: {
+-        none: true,
+-    },
+-    target: {
+-        android_arm64: {
+-            srcs: [
+-                "proprietary/vendor/lib64/vendor.nxp.nxpnfc_aidl-V1-ndk.so",
+-            ],
+-            shared_libs: [
+-                "libbinder_ndk",
+-                "libc++",
+-                "libc",
+-                "libm",
+-                "libdl",
+-            ],
+-        },
+-    },
+-    compile_multilib: "64",
+-    prefer: true,
+-    soc_specific: true,
+-}
+-
+ cc_prebuilt_library_shared {
+     name: "vendor.qti.hardware.camera.aon-service-impl",
+     owner: "motorola",
+--- a/vendor/motorola/avr/avr-vendor.mk
++++ b/vendor/motorola/avr/avr-vendor.mk
+@@ -3741,7 +3741,6 @@ PRODUCT_PACKAGES += \
+     libvidhance \
+     nfc_nci_nxp_snxxx_v2 \
+     panel_als_comp_filter_avr \
+-    vendor.nxp.nxpnfc_aidl-V1-ndk \
+     vendor.qti.hardware.camera.aon-service-impl \
+     vendor.qti.hardware.camera.offlinecamera-service-impl \
+     vendor.qti.hardware.camera.postproc@1.0-service-impl \
