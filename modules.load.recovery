@@ -107,6 +107,7 @@ leds-qcom-flash.ko
 leds-qcom-lpg.ko
 leds-qpnp-vibrator-ldo.ko
 ledtrig-pattern.ko
+libarc4.ko
 llcc-qcom.ko
 llcc_heuristics.ko
 lmh_stats.ko
@@ -246,6 +247,7 @@ qnoc-canoe.ko
 qnoc-chora.ko
 qnoc-qos.ko
 qnoc-ravelin.ko
+qpace_drv.ko
 qpnp-lcdb-regulator.ko
 qptf.ko
 qrtr-gunyah.ko
@@ -277,6 +279,7 @@ reboot-mode.ko
 redriver.ko
 repeater-qti-pmic-eusb2.ko
 repeater.ko
+rfkill.ko
 rpmh-regulator.ko
 rproc_qcom_common.ko
 rtc-pm8xxx.ko

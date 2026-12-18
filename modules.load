@@ -212,6 +212,7 @@ qcom_voltage_adj.ko
 qcrypto-msm_dlkm.ko
 qmi_helpers.ko
 qmp_dlkm.ko
+qpace_drv.ko
 qpnp-lcdb-regulator.ko
 qpnp_adaptive_charge.ko
 qptf.ko
@@ -280,9 +281,7 @@ stm_console.ko
 stm_core.ko
 stm_ftrace.ko
 stm_heartbeat.ko
-stm_nfc_i2c.ko
 stm_p_ost.ko
-stm_st54se_gpio.ko
 stub_dlkm.ko
 swr_ctrl_dlkm.ko
 swr_dlkm.ko
