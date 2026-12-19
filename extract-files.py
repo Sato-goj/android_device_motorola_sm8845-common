@@ -51,8 +51,6 @@ lib_fixups: lib_fixups_user_type = {
 }
 
 blob_fixups: blob_fixups_user_type = {
-    'system_ext/lib64/libwfdservice.so': blob_fixup()
-        .replace_needed('android.media.audio.common.types-V5-cpp.so', 'android.media.audio.common.types-V4-cpp.so'),
     # Built against audio.core-V3, which reexports audio.common-V4; the in-tree
     # QTI audio HAL builds audio.core-V4 (audio.common-V5), and two versions of
     # audio.common cannot meet in one module.
