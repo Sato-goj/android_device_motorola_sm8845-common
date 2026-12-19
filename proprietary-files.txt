@@ -371,6 +371,13 @@ vendor/lib64/vendor.qti.hardware.dsp@1.0.so
 vendor/lib64/libesesbprovision.so
 vendor/lib64/vendor.qti.esepowermanager@1.0.so
 
+# Embedded Secure Element - StrongBox enabler
+# The Thales keymint-strongbox and weaver services are declared `disabled`;
+# this early-init script sets vendor.ese.strongbox=STM on alor when the
+# st54spi_gpio node exists, and the rc then enables both services.
+vendor/bin/init.qti.ese.strongbox.sh
+vendor/etc/init/init.qti.ese.strongbox.rc
+
 # Euicc
 product/etc/permissions/privapp-permissions-com.google.android.euicc.xml
 product/priv-app/EuiccGoogle/EuiccGoogle.apk;PRESIGNED
