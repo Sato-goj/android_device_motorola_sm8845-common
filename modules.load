@@ -282,6 +282,7 @@ stm_core.ko
 stm_ftrace.ko
 stm_heartbeat.ko
 stm_p_ost.ko
+stm_st54se_gpio.ko
 stub_dlkm.ko
 swr_ctrl_dlkm.ko
 swr_dlkm.ko
