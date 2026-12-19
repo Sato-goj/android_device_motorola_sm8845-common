@@ -259,6 +259,10 @@ PRODUCT_PACKAGES += \
     MotoActions \
     MotoCommonOverlay
 
+# MotoPerformance
+PRODUCT_PACKAGES += \
+    MotoPerformance
+
 # Mountpoints
 PRODUCT_PACKAGES += \
     vendor_bt_firmware_mountpoint \

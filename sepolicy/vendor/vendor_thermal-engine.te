@@ -1,0 +1,2 @@
+# Thermal engine profile
+get_prop(vendor_thermal-engine, vendor_mot_thermal_prop)

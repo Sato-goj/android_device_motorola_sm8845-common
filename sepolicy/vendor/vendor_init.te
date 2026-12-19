@@ -1,0 +1,3 @@
+# Thermal engine profile: init.mmi.rc maps MotoPerformance's choice
+get_prop(vendor_init, moto_thermal_mode_prop)
+set_prop(vendor_init, vendor_mot_thermal_prop)

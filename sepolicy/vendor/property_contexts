@@ -1,0 +1,2 @@
+# Thermal engine profile (Motorola thermal-engine-v2)
+vendor.thermal.mode    u:object_r:vendor_mot_thermal_prop:s0 exact string

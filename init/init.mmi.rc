@@ -356,3 +356,29 @@ on property:vendor.hw.touch.status="dead"
 
 on property:vendor.hw.touch.status="ready"
     start vendor.touch-ready-sh
+
+# Thermal engine profile, chosen by MotoPerformance (hardware/motorola).
+# Only Motorola's own profile names are accepted. An empty
+# vendor.thermal.mode selects thermal-engine-<target>.conf, the stock
+# everyday profile. init_thermal-engine-v2.rc restarts thermal-engine
+# on every change.
+on property:sys.moto.thermal.mode=default
+    setprop vendor.thermal.mode ""
+
+on property:sys.moto.thermal.mode=camera
+    setprop vendor.thermal.mode camera
+
+on property:sys.moto.thermal.mode=gb
+    setprop vendor.thermal.mode gb
+
+on property:sys.moto.thermal.mode=game-perf
+    setprop vendor.thermal.mode game-perf
+
+on property:sys.moto.thermal.mode=perf
+    setprop vendor.thermal.mode perf
+
+on property:sys.moto.thermal.mode=fastc
+    setprop vendor.thermal.mode fastc
+
+on property:sys.moto.thermal.mode=wl
+    setprop vendor.thermal.mode wl
