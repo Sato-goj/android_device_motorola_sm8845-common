@@ -66,9 +66,15 @@ BOARD_VENDOR_QCOM_GPS_LOC_API_HARDWARE := default
 BOARD_BOOT_HEADER_VERSION := 4
 BOARD_KERNEL_BASE := 0x00000000
 BOARD_KERNEL_CMDLINE += \
+    console=ttynull \
+    cpufreq.default_governor=powersave \
     firmware_class.path=/vendor/firmware_mnt/image \
     nosoftlockup \
     printk.devkmsg=on \
+    pstore.compress=none \
+    qcom_geni_serial.con_enabled=0 \
+    sched_walt.midpoint_freq=2500000 \
+    sched_walt.qos_timeout_ms=0 \
     sysctl.kernel.firmware_config.force_sysfs_fallback=1
 BOARD_BOOTCONFIG += \
     androidboot.hardware=qcom \
