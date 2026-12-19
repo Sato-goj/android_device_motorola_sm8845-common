@@ -76,7 +76,10 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libprotobuf-cpp-full.so', 'libprotobuf-cpp-full-21.7.so'),
     'system_ext/priv-app/ims/ims.apk': blob_fixup()
         .apktool_patch('ims-patches'),
-    'vendor/bin/init.kernel.post_boot.sh': blob_fixup()
+    # init.mmi.rc turns zram on itself once ro.vendor.zram.swapon is true, so
+    # the memory script must skip its own zram setup then, as it does on stock
+    # when zram comes from the fstab.
+    'vendor/bin/init.kernel.post_boot-memory.sh': blob_fixup()
         .regex_replace('ro.boot.using_zram_from_fstab', 'ro.vendor.zram.swapon'),
     'vendor/etc/sensors/hals.conf': blob_fixup()
         .add_line_if_missing('sensors.moto_ext.so'),
