@@ -1,0 +1,2 @@
+# ST NFC vendor extension library selection is defined in
+# device/qcom/sepolicy/generic/private/property_contexts.

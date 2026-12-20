@@ -143,6 +143,7 @@ caps: NET_BIND_SERVICE
 mode: 0755
 user: AID_NFC
 group: AID_NFC
+caps: 0
 
 [vendor/bin/pm-service]
 mode: 0755
