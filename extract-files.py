@@ -37,7 +37,6 @@ lib_fixups: lib_fixups_user_type = {
     **lib_fixups,
     (
         'com.qualcomm.qti.dpm.api@1.0',
-        'libjc_weaver_transport',
         'vendor.qti.diaghal@1.0',
         'vendor.qti.hardware.dpmservice@1.0',
         'vendor.qti.hardware.dpmservice@1.1',
@@ -88,6 +87,11 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace('libqti-perfd-client.so\n', ''),
     ('vendor/bin/hw/motorola.hardware.sensorext-service', 'vendor/lib64/libdpps.so', 'vendor/lib64/libsnapdragoncolor-manager.so'): blob_fixup()
         .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
+    # vendor/st builds its own libjc_weaver_transport, a different revision
+    # that also installs to vendor/lib64. Keep the stock weaver HAL on the
+    # stock transport, shipped as libjc_weaver_transport-moto.so.
+    'vendor/lib64/ese_weaver_thales.so': blob_fixup()
+        .replace_needed('libjc_weaver_transport.so', 'libjc_weaver_transport-moto.so'),
     # libgralloctypes (in-tree) builds graphics.common-V7.
     'vendor/lib64/libqcodec2_core.so': blob_fixup()
         .add_needed('libcodec2_shim.so')
