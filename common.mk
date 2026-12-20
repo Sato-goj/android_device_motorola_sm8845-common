@@ -122,6 +122,7 @@ $(call soong_config_set,qtiaudio,extra_out_devices,1)
 $(call soong_config_set,qtiaudio,extra_in_devices,1)
 $(call soong_config_set_bool,qtiaudio,nonvirtual_stream_isinitialized,true)
 $(call soong_config_set_bool,qtiaudio,no_stream_mixer_event_callback,true)
+$(call soong_config_set_bool,qtiaudio,no_bt_not_ready_rework,true)
 $(call soong_config_set,qtiaudio,pal_spkr_protection_path,/mnt/vendor/persist/factory/audio/audio.cal)
 
 AUDIO_HAL_DIR := hardware/qcom-caf/sm8850/audio/primary-hal
