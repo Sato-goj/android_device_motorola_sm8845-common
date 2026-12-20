@@ -78,6 +78,10 @@ vendor/etc/models/acd/event.eai
 vendor/etc/models/acd/music.eai
 vendor/etc/models/acd/speech.eai
 
+# Audio - AGM service
+vendor/etc/vintf/manifest/Manifest_IAGM.xml
+vendor/lib64/libagmipcservice.so
+
 # Audio - PAL
 vendor/lib64/libaw-utils.so
 vendor/lib64/libdev_bt.so
