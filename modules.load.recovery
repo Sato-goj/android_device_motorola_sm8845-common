@@ -247,7 +247,6 @@ qnoc-canoe.ko
 qnoc-chora.ko
 qnoc-qos.ko
 qnoc-ravelin.ko
-qpace_drv.ko
 qpnp-lcdb-regulator.ko
 qptf.ko
 qrtr-gunyah.ko

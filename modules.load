@@ -212,7 +212,6 @@ qcom_voltage_adj.ko
 qcrypto-msm_dlkm.ko
 qmi_helpers.ko
 qmp_dlkm.ko
-qpace_drv.ko
 qpnp-lcdb-regulator.ko
 qpnp_adaptive_charge.ko
 qptf.ko
