@@ -78,6 +78,21 @@ vendor/etc/models/acd/event.eai
 vendor/etc/models/acd/music.eai
 vendor/etc/models/acd/speech.eai
 
+# Audio - PAL
+vendor/lib64/libaw-utils.so
+vendor/lib64/libdev_bt.so
+vendor/lib64/libdev_speaker.so
+vendor/lib64/libsession_ar.so
+vendor/lib64/libsession_compress.so
+vendor/lib64/libsession_compress_config.so
+vendor/lib64/libsession_pcm.so
+vendor/lib64/libsession_pcm_config.so
+vendor/lib64/libsession_voice.so
+vendor/lib64/libsession_voice_config.so
+vendor/lib64/libstream_compress.so
+vendor/lib64/libstream_pcm.so
+vendor/lib64/libtfa_utils.so
+
 # Audio - radar
 vendor/etc/vintf/manifest/motorola.hardware.audio.radar2.xml
 vendor/lib64/hw/audio_radar.primary.default.so
