@@ -4,19 +4,19 @@
     "version": "6.12"
   },
   {
-    "repository": "android_kernel_motorola_sm8845",
+    "repository": "crdroidandroid/android_kernel_motorola_sm8845",
     "target_path": "kernel/platform/kernel-6.12/vendor/motorola/sm8845"
   },
   {
-    "repository": "android_kernel_motorola_sm8845-modules",
+    "repository": "crdroidandroid/android_kernel_motorola_sm8845-modules",
     "target_path": "kernel/platform/kernel-6.12/vendor/motorola/sm8845-modules"
   },
   {
-    "repository": "android_kernel_motorola_sm8845-devicetrees",
+    "repository": "crdroidandroid/android_kernel_motorola_sm8845-devicetrees",
     "target_path": "kernel/platform/kernel-6.12/vendor/motorola/sm8845-devicetrees"
   },
   {
-    "repository": "android_hardware_motorola",
+    "repository": "crdroidandroid/android_hardware_motorola",
     "target_path": "hardware/motorola"
   }
 ]
