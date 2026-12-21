@@ -85,8 +85,17 @@ blob_fixups: blob_fixups_user_type = {
         .add_line_if_missing('pipe2: 1'),
     'vendor/etc/public.libraries.txt': blob_fixup()
         .regex_replace('libqti-perfd-client.so\n', ''),
-    ('vendor/bin/hw/motorola.hardware.sensorext-service', 'vendor/lib64/libdpps.so', 'vendor/lib64/libsnapdragoncolor-manager.so'): blob_fixup()
-        .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
+    # The stock vendor partition is Android 16, and its libtinyxml2 exports the
+    # same symbols as hardware/lineage/compat's libtinyxml2-v36. The source
+    # libtinyxml2 is a newer ABI, and v34 has a 4K-aligned LOAD segment that
+    # fails check_elf_file on a 16K page-size target.
+    (
+        'vendor/bin/hw/motorola.hardware.sensorext-service',
+        'vendor/lib64/libdpps.so',
+        'vendor/lib64/libsnapdragoncolor-manager.so',
+        'vendor/lib64/soundfx/libquasar.so',
+    ): blob_fixup()
+        .replace_needed('libtinyxml2.so', 'libtinyxml2-v36.so'),
     # Need the LHDC v5 types that only stock's bluetooth.audio V2 exports. The
     # source V2 is vendor_available, so a same-named prebuilt cannot replace it
     # ("partition is different") and the same file name clashes in kati; stock's
