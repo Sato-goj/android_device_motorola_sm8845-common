@@ -1,2 +1,3 @@
 # CDSP load statistics (sysmon_subsystem_stats.ko)
 genfscon sysfs /kernel/dsp_stats    u:object_r:vendor_sysfs_dsp:s0
+genfscon sysfs /devices/platform/soc/soc:pmic-glink/soc:pmic-glink:battery-charger/tx_mode u:object_r:vendor_sysfs_wlc:s0

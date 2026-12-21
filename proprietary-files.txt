@@ -357,7 +357,7 @@ system_ext/lib64/libdpmtcm.so
 system_ext/lib64/vendor.qti.hardware.dpmaidlservice-V1-ndk.so
 system_ext/lib64/vendor.qti.hardware.dpmservice@1.0.so
 system_ext/lib64/vendor.qti.hardware.dpmservice@1.1.so
-system_ext/priv-app/dpmserviceapp/dpmserviceapp.apk;PRESIGNED
+system_ext/priv-app/dpmserviceapp/dpmserviceapp.apk
 vendor/bin/vendor.dpmd
 vendor/etc/dpm_vndr/vendor.dpm.conf
 vendor/etc/init/vendor.dpmd.rc
@@ -513,6 +513,7 @@ vendor/bin/init.kernel.post_boot-memory.sh
 vendor/bin/init.kernel.post_boot.sh
 vendor/bin/init.qti.kernel.sh
 vendor/bin/init.qti.write.sh
+vendor/bin/start_subsys.sh
 vendor/bin/system_dlkm_modprobe.sh
 vendor/bin/vendor_modprobe.sh
 vendor/etc/init/hw/init.qti.kernel.rc
@@ -520,16 +521,8 @@ vendor/etc/init/hw/init.qti.kernel.target.rc
 
 # Keymaster
 vendor/bin/hw/android.hardware.keymaster@4.0-service-qti
-vendor/bin/hw/android.hardware.security.keymint-service.strongbox-thales
-vendor/bin/hw/android.hardware.weaver-service.thales
 vendor/bin/init.qti.keymaster.sh
-vendor/etc/init/android.hardware.security.keymint-service.strongbox-thales.rc
 vendor/etc/permissions/android.hardware.strongbox_keystore.xml
-vendor/etc/vintf/manifest/android.hardware.security.keymint-service.strongbox-thales.xml
-vendor/etc/vintf/manifest/android.hardware.security.sharedsecret-service.strongbox-thales.xml
-vendor/etc/vintf/manifest/android.hardware.weaver-service.thales.xml
-vendor/lib64/ese_weaver_thales.so
-vendor/lib64/libjc_weaver_transport.so:vendor/lib64/libjc_weaver_transport-moto.so;FIX_SONAME
 vendor/lib64/libkeymasterdeviceutils.so
 vendor/lib64/libkeymasterprovision.so
 vendor/lib64/libkeymasterutils.so
@@ -599,10 +592,14 @@ vendor/lib64/qti.video.utils.videobufferlayout.so
 vendor/lib64/vendor.qti.hardware.qconfig-V1-ndk.so
 
 # Media configs
+vendor/etc/media_canoe_sku3/video_system_specs.json
 vendor/etc/media_canoe_v1/video_system_specs.json
+vendor/etc/media_codecs_canoe_sku3.xml
 vendor/etc/media_codecs_canoe_v1_vendor.xml:vendor/etc/media_codecs_canoe_v1.xml;TRYSRCFIRST
+vendor/etc/media_codecs_performance_canoe_sku3.xml
 vendor/etc/media_codecs_performance_canoe_v1_vendor.xml:vendor/etc/media_codecs_performance_canoe_v1.xml;TRYSRCFIRST
 vendor/etc/media_profiles_V1_0.xml
+vendor/etc/media_profiles_canoe_sku3.xml
 vendor/etc/media_profiles_canoe_v1.xml
 
 # Mink-Lowi Interface daemon
@@ -659,7 +656,6 @@ vendor/lib64/vendor.qti.hardware.alarm-V1-ndk.so
 vendor/lib64/vendor.zuialarm.hardware.alarm-V1-ndk.so
 
 # Public libraries
-system_ext/etc/public.libraries-qti.txt
 vendor/etc/public.libraries.txt
 
 # QCC - System
@@ -753,9 +749,10 @@ system_ext/priv-app/qcrilmsgtunnel/qcrilmsgtunnel.apk
 
 # RIL
 system_ext/lib64/vendor.qti.hardware.radio.lpa@1.3.so
-vendor/app/IWlanService/IWlanService.apk;PRESIGNED
+vendor/app/IWlanService/IWlanService.apk
 vendor/bin/adpl
 vendor/bin/hw/qcrilNrd
+vendor/bin/init.qcrild.sh
 vendor/bin/ks
 vendor/bin/pd-mapper
 vendor/bin/port-bridge
@@ -901,7 +898,7 @@ system/etc/permissions/moto-telephony.xml:system_ext/etc/permissions/moto-teleph
 system/framework/moto-telephony.jar:system_ext/framework/moto-telephony.jar
 
 # RIL - IMS - system_ext
-system_ext/app/ImsRcsService/ImsRcsService.apk;PRESIGNED
+system_ext/app/ImsRcsService/ImsRcsService.apk
 system_ext/etc/permissions/vendor.qti.ims.rcsservice.xml
 system_ext/etc/permissions/vendor.qti.imsdatachannel.xml
 system_ext/framework/vendor.qti.hardware.c2pa-V1-java.jar
@@ -1004,10 +1001,8 @@ vendor/etc/vintf/manifest/android.hardware.secure_element.xml
 vendor/etc/vintf/manifest/secure_element-service.xml
 
 # Sensors
-vendor/bin/hw/android.hardware.sensors-service.multihal
 vendor/bin/init.qcom.sensors.sh
 vendor/bin/sscrpcd
-vendor/etc/init/android.hardware.sensors-service-multihal.rc
 vendor/etc/init/init.vendor.sensors.rc
 vendor/etc/init/vendor.sensors.sscrpcd.rc
 # The dump ships a copy of the multihal VINTF fragment, but

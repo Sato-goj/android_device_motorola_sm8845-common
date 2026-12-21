@@ -89,7 +89,6 @@ icnss2.ko
 ipam.ko
 ipanetm.ko
 ipclite.ko
-ipclite_test.ko
 leds-qcom-flash.ko
 leds-qcom-lpg.ko
 leds-qpnp-vibrator-ldo.ko
@@ -259,7 +258,6 @@ sdca_registers_dlkm.ko
 sensors_class.ko
 simple_amp_dlkm.ko
 slc_mpam.ko
-slc_perfmon.ko
 slim-qcom-ngd-ctrl.ko
 slimbus.ko
 smcinvoke_dlkm.ko
@@ -304,7 +302,6 @@ usb_f_cdev.ko
 usb_f_gsi.ko
 usb_f_qdss.ko
 utags.ko
-watchdogtest.ko
 wcd9378_dlkm.ko
 wcd9378_slave_dlkm.ko
 wcd937x_dlkm.ko
@@ -321,5 +318,7 @@ wonder.ko
 wsa883x_dlkm.ko
 wsa884x_dlkm.ko
 wsa885x_i2c_dlkm.ko
-zram.ko
+moto_uimem.ko
+st21nfc.ko
+
 zsmalloc.ko

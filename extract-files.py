@@ -70,15 +70,18 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace('/system/', '/system_ext/'),
     'system_ext/lib64/libwfdservice.so': blob_fixup()
         .replace_needed('android.media.audio.common.types-V4-cpp.so', 'android.media.audio.common.types-V5-cpp.so'),
-    'system_ext/lib64/vendor.qti.hardware.qccsyshal@1.2-halimpl.so': blob_fixup()
-        .replace_needed('libprotobuf-cpp-full.so', 'libprotobuf-cpp-full-21.7.so'),
     'system_ext/priv-app/ims/ims.apk': blob_fixup()
         .apktool_patch('ims-patches'),
     # init.mmi.rc turns zram on itself once ro.vendor.zram.swapon is true, so
     # the memory script must skip its own zram setup then, as it does on stock
     # when zram comes from the fstab.
-    'vendor/bin/init.kernel.post_boot-memory.sh': blob_fixup()
+    (
+        'vendor/bin/init.kernel.post_boot.sh',
+        'vendor/bin/init.kernel.post_boot-memory.sh',
+    ): blob_fixup()
         .regex_replace('ro.boot.using_zram_from_fstab', 'ro.vendor.zram.swapon'),
+    'vendor/etc/init/init.vendor.wlan.rc': blob_fixup()
+        .regex_replace(r'\nservice wifi_qos_daemon[\s\S]*', '\n'),
     'vendor/etc/sensors/hals.conf': blob_fixup()
         .add_line_if_missing('sensors.moto_ext.so'),
     'vendor/etc/seccomp_policy/qwesd@2.0.policy': blob_fixup()
@@ -108,11 +111,6 @@ blob_fixups: blob_fixups_user_type = {
     # qmi_motext_hook) uses it, one bridge instance per process.
     'vendor/lib64/libmdmcutback.so': blob_fixup()
         .replace_needed('libsensorndkbridge.so', 'libsensorndkbridge-moto.so'),
-    # vendor/st builds its own libjc_weaver_transport, a different revision
-    # that also installs to vendor/lib64. Keep the stock weaver HAL on the
-    # stock transport, shipped as libjc_weaver_transport-moto.so.
-    'vendor/lib64/ese_weaver_thales.so': blob_fixup()
-        .replace_needed('libjc_weaver_transport.so', 'libjc_weaver_transport-moto.so'),
     # libgralloctypes (in-tree) builds graphics.common-V7.
     'vendor/lib64/libqcodec2_core.so': blob_fixup()
         .add_needed('libcodec2_shim.so')

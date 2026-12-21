@@ -166,7 +166,6 @@ get_history_value()
 		fi
 	done
 	eval $__result="$value"
-	debug "value:$value history_count:$history_count"
 }
 
 set_boot_bootseq_history()
@@ -202,5 +201,5 @@ else
 	setprop ro.vendor.mot.hw.rkp_csr_uploaded 0
 fi
 notice "RKP CSR file on device is: $rkp_csr_state"
-unset $rkp_complete_file
-unset $rkp_csr_state
+unset rkp_complete_file
+unset rkp_csr_state

@@ -127,10 +127,21 @@ persist.vendor.qcom.bluetooth.a2dp_offload_cap=sbc-aptx-aptxhd-aac-ldac
 persist.vendor.qcom.bluetooth.aac_frm_ctl.enabled=true
 persist.vendor.qcom.bluetooth.aac_vbr_ctl.enabled=true
 persist.vendor.qcom.bluetooth.scram.enabled=false
-persist.vendor.qcom.bluetooth.soc=hamilton
 persist.vendor.qcom.bluetooth.twsp_state.enabled=false
 ro.bluetooth.a2dp_offload.supported=true
-vendor.qcom.bluetooth.soc=hamilton
+
+# CNE
+persist.vendor.cne.feature=1
+
+# DPM
+persist.vendor.dpm.feature=11
+
+# Sensors
+persist.vendor.sensors.enable.mag_filter=true
+
+# Vendor
+ro.vendor.qti.va_aosp.support=1
+
 
 # Camera
 camera.disable_zsl_mode=1

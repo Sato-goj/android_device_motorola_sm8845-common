@@ -1,0 +1,11 @@
+type vendor_mmi_cap_sh, domain;
+type vendor_mmi_cap_sh_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(vendor_mmi_cap_sh)
+
+allow vendor_mmi_cap_sh vendor_shell_exec:file rx_file_perms;
+allow vendor_mmi_cap_sh vendor_toolbox_exec:file rx_file_perms;
+allow vendor_mmi_cap_sh kmsg_device:chr_file w_file_perms;
+allow vendor_mmi_cap_sh self:capability { chown fowner };
+allow vendor_mmi_cap_sh vendor_sysfs_capsense:dir r_dir_perms;
+allow vendor_mmi_cap_sh vendor_sysfs_capsense:file { rw_file_perms setattr };
