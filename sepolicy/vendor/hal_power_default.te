@@ -1,0 +1,7 @@
+# powerhint.json writes two kgsl nodes: min_clock_mhz (GPU floor during
+# EXPENSIVE_RENDERING) and touch_wake (early GPU wake on app launch).
+# Both are labeled vendor_sysfs_kgsl by device/qcom/sepolicy_vndr; the
+# per-process kgsl entries (vendor_sysfs_kgsl_proc) stay out of reach.
+# Directory search is already granted to every domain there.
+allow hal_power_default vendor_sysfs_kgsl:lnk_file read;
+allow hal_power_default vendor_sysfs_kgsl:file rw_file_perms;
