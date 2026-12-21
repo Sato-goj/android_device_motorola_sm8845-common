@@ -54,6 +54,11 @@ BOARD_INCLUDE_DTB_IN_BOOTIMG := true
 BOARD_KERNEL_SEPARATED_DTBO := true
 BOARD_USES_QCOM_MERGE_DTBS_SCRIPT := true
 TARGET_MERGE_DTBS_WILDCARD ?= *base
+# TARGET_MERGE_DTBOS_WILDCARD has no default on purpose. merge_dtbs.py folds the
+# techpack overlays into the base dtb, so the dtbo image only needs the board
+# overlays, and which ones those are is per device. A device that leaves it
+# unset fails the dtbo step with "no .dtbo file matches ''" instead of silently
+# packing every overlay in the dist.
 
 # Filesystem
 TARGET_FS_CONFIG_GEN := $(COMMON_PATH)/config.fs
