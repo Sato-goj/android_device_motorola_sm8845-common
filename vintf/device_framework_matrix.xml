@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!--
+     Vendor HALs that the stock blobs declare in their own vintf fragments and
+     that no other framework compatibility matrix lists. Versions match the
+     stock A171SWVH.21-16-16-2 fragments.
+-->
+<compatibility-matrix version="9.0" type="framework">
+    <!-- Motorola display panel features; vantage's com.motorola.hardware.display.panel-service.xml -->
+    <hal format="aidl" optional="true">
+        <name>com.motorola.hardware.display.panel</name>
+        <version>2</version>
+        <interface>
+            <name>IDisplayPanel</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <!-- Motorola audio radar, AIDL successor of hardware/motorola's HIDL motorola.hardware.audio.radar -->
+    <hal format="aidl" optional="true">
+        <name>motorola.hardware.audio.radar2</name>
+        <version>1</version>
+        <interface>
+            <name>IAudioRadar</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <!-- ZUI power-off alarm -->
+    <hal format="aidl" optional="true">
+        <name>vendor.zuialarm.hardware.alarm</name>
+        <version>1</version>
+        <interface>
+            <name>IAlarm</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+</compatibility-matrix>
