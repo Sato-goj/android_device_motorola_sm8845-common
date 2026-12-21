@@ -133,6 +133,12 @@ vendor/lib64/libbluetooth_audio_session_aidl_qti.so
 vendor/lib64/libbluetooth_audio_session_qti.so
 vendor/lib64/libbluetooth_audio_session_qti_2_1.so
 vendor/lib64/libbt-hidlclient.so
+# Stock's vendor.qti.hardware.bluetooth.audio V2 adds the LHDC v5 parcelables
+# (Lhdcv5Capabilities, Lhdcv5Configuration) that btaudio_offload_if and
+# libbluetooth_audio_session_aidl_qti link; the V2 built from
+# vendor/qcom/opensource/interfaces lacks them. That lib is vendor_available,
+# so it gets its own file name (see extract-files.py).
+vendor/lib64/vendor.qti.hardware.bluetooth.audio-V2-ndk.so:vendor/lib64/vendor.qti.hardware.bluetooth.audio-V2-ndk-moto.so;FIX_SONAME
 
 # CACert
 vendor/app/CACertService/CACertService.apk;PRESIGNED

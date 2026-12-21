@@ -87,6 +87,12 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace('libqti-perfd-client.so\n', ''),
     ('vendor/bin/hw/motorola.hardware.sensorext-service', 'vendor/lib64/libdpps.so', 'vendor/lib64/libsnapdragoncolor-manager.so'): blob_fixup()
         .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
+    # Need the LHDC v5 types that only stock's bluetooth.audio V2 exports. The
+    # source V2 is vendor_available, so a same-named prebuilt cannot replace it
+    # ("partition is different") and the same file name clashes in kati; stock's
+    # copy ships as vendor.qti.hardware.bluetooth.audio-V2-ndk-moto.so.
+    ('vendor/lib64/btaudio_offload_if.so', 'vendor/lib64/libbluetooth_audio_session_aidl_qti.so'): blob_fixup()
+        .replace_needed('vendor.qti.hardware.bluetooth.audio-V2-ndk.so', 'vendor.qti.hardware.bluetooth.audio-V2-ndk-moto.so'),
     # vendor/st builds its own libjc_weaver_transport, a different revision
     # that also installs to vendor/lib64. Keep the stock weaver HAL on the
     # stock transport, shipped as libjc_weaver_transport-moto.so.
