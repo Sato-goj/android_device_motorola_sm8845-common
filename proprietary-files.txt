@@ -79,7 +79,10 @@ vendor/etc/models/acd/music.eai
 vendor/etc/models/acd/speech.eai
 
 # Audio - AGM service
-vendor/etc/vintf/manifest/Manifest_IAGM.xml
+# The replaced source libagmipcservice still gets a make rule for its
+# vintf_fragments at vendor/etc/vintf/manifest/Manifest_IAGM.xml, so the
+# stock fragment is installed under another name.
+vendor/etc/vintf/manifest/Manifest_IAGM.xml:vendor/etc/vintf/manifest/Manifest_IAGM-moto.xml
 vendor/lib64/libagmipcservice.so
 
 # Audio - PAL
