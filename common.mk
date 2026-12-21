@@ -453,9 +453,12 @@ DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := \
     hardware/qcom-caf/common/vendor_framework_compatibility_matrix.xml
 DEVICE_FRAMEWORK_MANIFEST_FILE += device/motorola/sm8845-common/vintf/framework_manifest.xml
 DEVICE_MATRIX_FILE := hardware/qcom-caf/common/compatibility_matrix_aidl.xml
+# AGM, PAL and the PAL event notifier come with their own vintf fragments
+# (Manifest_IAGM-moto.xml; libpalipcservice and libpaleventnotifier), as on
+# stock. The audio HAL's manifest_audio_qti_services.xml would declare them a
+# second time, which checkvintf rejects.
 DEVICE_MANIFEST_FILE += \
-    device/motorola/sm8845-common/vintf/manifest.xml \
-    hardware/qcom-caf/sm8850/audio/primary-hal/configs/canoe/manifest_audio_qti_services.xml
+    device/motorola/sm8845-common/vintf/manifest.xml
 
 # WiFi
 PRODUCT_PACKAGES += \
