@@ -1,2 +1,6 @@
 # Thermal engine profile
 get_prop(vendor_thermal-engine, vendor_mot_thermal_prop)
+
+# CDSP HMX load (/sys/kernel/dsp_stats/cdsp/hmx_util) for the te/dsp monitor
+allow vendor_thermal-engine vendor_sysfs_dsp:dir search;
+allow vendor_thermal-engine vendor_sysfs_dsp:file r_file_perms;

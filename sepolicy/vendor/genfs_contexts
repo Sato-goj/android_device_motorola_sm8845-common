@@ -1,0 +1,2 @@
+# CDSP load statistics (sysmon_subsystem_stats.ko)
+genfscon sysfs /kernel/dsp_stats    u:object_r:vendor_sysfs_dsp:s0

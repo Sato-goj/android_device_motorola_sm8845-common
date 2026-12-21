@@ -1,0 +1,2 @@
+# CDSP load statistics (/sys/kernel/dsp_stats, sysmon_subsystem_stats.ko)
+type vendor_sysfs_dsp, fs_type, sysfs_type;
