@@ -839,6 +839,11 @@ vendor/lib64/libril-legacy.so
 vendor/lib64/libril-qc-ltedirectdisc.so
 vendor/lib64/libril-qc-radioconfig.so
 vendor/lib64/librilqmimiscservices.so
+# Stock's sensor NDK bridge exports Motorola's ASensorManager_getCurInstance,
+# which libmdmcutback calls; the AOSP/LineageOS libsensorndkbridge has no such
+# function. Stock's copy ships under its own name for libmdmcutback only
+# (see extract-files.py); everything built from source keeps the AOSP one.
+vendor/lib64/libsensorndkbridge.so:vendor/lib64/libsensorndkbridge-moto.so;FIX_SONAME
 vendor/lib64/qcrilInterfaces.so
 vendor/lib64/qcrilMarshal.so
 vendor/lib64/qcrilNrQmiModule.so

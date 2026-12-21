@@ -93,6 +93,12 @@ blob_fixups: blob_fixups_user_type = {
     # copy ships as vendor.qti.hardware.bluetooth.audio-V2-ndk-moto.so.
     ('vendor/lib64/btaudio_offload_if.so', 'vendor/lib64/libbluetooth_audio_session_aidl_qti.so'): blob_fixup()
         .replace_needed('vendor.qti.hardware.bluetooth.audio-V2-ndk.so', 'vendor.qti.hardware.bluetooth.audio-V2-ndk-moto.so'),
+    # ASensorManager_getCurInstance exists only in stock's libsensorndkbridge.
+    # The source module is what the rest of the tree links, so stock's copy
+    # ships as libsensorndkbridge-moto.so and only libmdmcutback (in the RIL and
+    # qmi_motext_hook) uses it, one bridge instance per process.
+    'vendor/lib64/libmdmcutback.so': blob_fixup()
+        .replace_needed('libsensorndkbridge.so', 'libsensorndkbridge-moto.so'),
     # vendor/st builds its own libjc_weaver_transport, a different revision
     # that also installs to vendor/lib64. Keep the stock weaver HAL on the
     # stock transport, shipped as libjc_weaver_transport-moto.so.
