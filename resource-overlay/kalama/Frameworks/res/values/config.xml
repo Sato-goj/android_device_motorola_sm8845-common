@@ -32,10 +32,10 @@
              eutran5gc : eutran5gcSupportedRelease
     -->
     <string-array name="config_telephonyEuiccDeviceCapabilities" translatable="false">
-        <item>gsm,11</item>
+        <item>gsm,9</item>
         <item>utran,9</item>
-        <item>eutran,15</item>
-        <item>nfc,0</item>
+        <item>eutran,18</item>
+        <item>nfc,17</item>
     </string-array>
 
     <!-- Default files to pin via Pinner Service -->
