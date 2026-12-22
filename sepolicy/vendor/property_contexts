@@ -1,2 +1,10 @@
 # Thermal engine profile (Motorola thermal-engine-v2)
 vendor.thermal.mode    u:object_r:vendor_mot_thermal_prop:s0 exact string
+
+# Display panel status
+persist.vendor.display.panel.hardware_status      u:object_r:vendor_mot_display_panel_status_prop:s0
+persist.vendor.display.panel.cli_hardware_status  u:object_r:vendor_mot_display_panel_status_prop:s0
+
+# Motorola paramfile
+persist.vendor.paramfile.                         u:object_r:vendor_mot_paramfile_prop:s0
+ro.vendor.paramfile.                              u:object_r:vendor_mot_paramfile_prop:s0

@@ -1,2 +1,8 @@
 # Thermal engine profile
 vendor_internal_prop(vendor_mot_thermal_prop)
+
+# Display panel status properties
+vendor_restricted_prop(vendor_mot_display_panel_status_prop)
+
+# Motorola paramfile properties
+vendor_restricted_prop(vendor_mot_paramfile_prop)

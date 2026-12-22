@@ -1,0 +1,5 @@
+# init.qti.ese.strongbox.sh tests /proc/device-tree/soc/st54spi_gpio, which
+# resolves to a directory labeled vendor_sysfs_devicetree_soc. Without getattr
+# the test fails with EACCES and the script falls back to the NXP branch,
+# leaving the Thales StrongBox and Weaver HALs disabled.
+allow vendor_init-qti-ese-strongbox-sh vendor_sysfs_devicetree_soc:dir r_dir_perms;
