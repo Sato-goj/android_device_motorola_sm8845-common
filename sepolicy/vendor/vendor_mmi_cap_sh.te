@@ -9,3 +9,4 @@ allow vendor_mmi_cap_sh kmsg_device:chr_file w_file_perms;
 allow vendor_mmi_cap_sh self:capability { chown fowner };
 allow vendor_mmi_cap_sh vendor_sysfs_capsense:dir r_dir_perms;
 allow vendor_mmi_cap_sh vendor_sysfs_capsense:file { rw_file_perms setattr };
+allow vendor_mmi_cap_sh vendor_sysfs_capsense:lnk_file read;

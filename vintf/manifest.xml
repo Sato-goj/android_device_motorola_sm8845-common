@@ -1,4 +1,4 @@
-<manifest version="5.0" type="device" target-level="7">
+<manifest version="5.0" type="device" target-level="202504">
     <hal format="hidl">
         <name>android.hardware.radio</name>
         <transport>hwbinder</transport>
@@ -20,12 +20,6 @@
         <transport>hwbinder</transport>
         <fqname>@2.3::IUceService/com.qualcomm.qti.uceservice</fqname>
     </hal>
-    <hal format="hidl">
-        <name>motorola.hardware.camera.desktop</name>
-        <transport>hwbinder</transport>
-        <fqname>@1.0::ICameraDesktop/default</fqname>
-        <fqname>@2.0::ICameraDesktop/default</fqname>
-    </hal>
     <hal format="aidl">
         <name>android.hardware.nfc</name>
         <version>2</version>
@@ -35,16 +29,6 @@
         <name>vendor.qti.data.factory</name>
         <transport>hwbinder</transport>
         <fqname>@2.7::IFactory/default</fqname>
-    </hal>
-    <hal format="hidl">
-        <name>vendor.qti.hardware.bluetooth_audio</name>
-        <transport>hwbinder</transport>
-        <fqname>@2.1::IBluetoothAudioProvidersFactory/default</fqname>
-    </hal>
-    <hal format="hidl">
-        <name>vendor.qti.hardware.btconfigstore</name>
-        <transport>hwbinder</transport>
-        <fqname>@2.0::IBTConfigStore/default</fqname>
     </hal>
     <hal format="hidl">
         <name>vendor.qti.hardware.capabilityconfigstore</name>

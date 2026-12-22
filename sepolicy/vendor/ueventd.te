@@ -1,0 +1,3 @@
+# /vendor/soccp_firmware is mounted from the soccp partition and holds the
+# firmware ueventd loads for the SoCCP.
+r_dir_file(ueventd, vendor_soccp_file)
