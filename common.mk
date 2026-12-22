@@ -375,13 +375,15 @@ PRODUCT_PACKAGES += \
     sensors.dynamic_sensor_hal \
     sensors.moto_ext
 
-# StrongBox KeyMint & Weaver (Thales eSE, built from vendor/st/opensource/keymaster)
+# StrongBox KeyMint & Weaver (Thales eSE), built from vendor/st/opensource/keymaster.
+# The manifests are vendor/st's own modules under their own names: no vendor
+# tree ships a copy any more, so vendor/st needs no patch.
 PRODUCT_PACKAGES += \
     android.hardware.security.keymint-service.strongbox-thales \
-    android.hardware.security.keymint-service.strongbox-thales-st.xml \
-    android.hardware.security.sharedsecret-service.strongbox-thales-st.xml \
+    android.hardware.security.keymint-service.strongbox-thales.xml \
+    android.hardware.security.sharedsecret-service.strongbox-thales.xml \
     android.hardware.weaver-service.thales \
-    android.hardware.weaver-service.thales-st.xml
+    android.hardware.weaver-service.thales.xml
 
 
 # Soong namespaces
