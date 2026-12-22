@@ -118,6 +118,11 @@ blob_fixups: blob_fixups_user_type = {
     # The stock blob carries the generic runtime's soname, but the QNN build
     # links it by the _qnn name; without this the fix lives only in the vendor
     # checkout and a re-extract reverts it.
+    # The stock fragment declares android.hardware.media.c2 without a version,
+    # which defaults to 1, but the service links media.c2-V2-ndk; without the
+    # bump servicemanager refuses the registration and every HW codec is gone.
+    'vendor/etc/vintf/manifest/c2_manifest_vendor.xml': blob_fixup()
+        .regex_replace(r'(\s*)(<name>android\.hardware\.media\.c2</name>)(?:\s*<version>\d+</version>)?', r'\1\2\1<version>2</version>'),
     'vendor/lib64/libhta_hexagon_runtime_qnn.so': blob_fixup()
         .fix_soname(),
     'vendor/lib64/sensors.moto.so': blob_fixup()
