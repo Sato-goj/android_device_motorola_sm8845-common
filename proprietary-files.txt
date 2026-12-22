@@ -56,7 +56,15 @@ vendor/lib64/rfs/dsp/libvpp_gfrc_networks.so
 vendor/lib64/rfs/dsp/libvpp_svc_skel.so
 
 # Audio libraries
+# The audio core/effect HALs ship as prebuilts from stock rather than being
+# built from primary-hal. The stock blobs link the V3 AIDL interfaces, which is
+# what the in-tree manifest_audiocorehal_default.xml and
+# audioeffectservice_qti.xml declare; building hal/core against Android 17's V4
+# headers does not compile. Same approach as oneplus/sm8850-common.
 vendor/lib64/hw/audio.primary.default.so
+vendor/lib64/hw/libaudiocorehal.default.so;DISABLE_DEPS;REQUIRED=manifest_audiocorehal_default.xml
+vendor/lib64/hw/libaudiocorehal.qti.so;DISABLE_DEPS
+vendor/lib64/hw/libaudioeffecthal.qti.so;DISABLE_DEPS;REQUIRED=audioeffectservice_qti.xml
 vendor/lib64/libPeripheralStateUtils.so
 vendor/lib64/libadm.so
 vendor/lib64/libagm.so
@@ -67,6 +75,7 @@ vendor/lib64/libaualgo_azp_component.so
 vendor/lib64/libaualgo_azp_wrapper.so
 vendor/lib64/libaualgo_foundation.so
 vendor/lib64/libaudio_log_utils.so
+vendor/lib64/libaudioserviceexampleimpl.so;DISABLE_DEPS
 vendor/lib64/libdapparamstorage.so
 vendor/lib64/libext_tflite_c.so
 vendor/lib64/libmcs.so

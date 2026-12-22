@@ -58,9 +58,6 @@ PRODUCT_PACKAGES += \
     libagmipcservice \
     libalsautilsv2.vendor \
     libaudiochargerlistener \
-    libaudiocorehal.default \
-    libaudiocorehal.qti \
-    libaudioeffecthal.qti \
     libaudioplatformconverter.qti \
     libaudioutils_shim \
     libbatterylistener \
