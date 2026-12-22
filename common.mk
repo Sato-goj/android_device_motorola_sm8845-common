@@ -204,11 +204,9 @@ PRODUCT_PACKAGES += \
     init.mmi.rc \
     init.qcom.rc \
     init.qcom.recovery.rc \
-    init.system.qcom.rc \
     init.target.rc \
     ueventd.qcom.rc \
     init.class_main.sh \
-    init.mmi.bootanim.sh \
     init.mmi.boot.sh \
     init.mmi.cap.sh \
     init.mmi.touch.sh \

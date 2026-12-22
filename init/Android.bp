@@ -51,13 +51,6 @@ prebuilt_etc {
     recovery: true,
 }
 
-prebuilt_root {
-    name: "init.system.qcom.rc",
-    filename: "init.qcom.rc",
-    src: "init.system.qcom.rc",
-    install_in_root: true,
-}
-
 prebuilt_etc {
     name: "init.target.rc",
     src: "init.target.rc",
@@ -76,11 +69,6 @@ sh_binary {
     name: "init.class_main.sh",
     src: "init.class_main.sh",
     vendor: true,
-}
-
-sh_binary {
-    name: "init.mmi.bootanim.sh",
-    src: "init.mmi.bootanim.sh",
 }
 
 sh_binary {
